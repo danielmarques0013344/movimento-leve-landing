@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movimento Leve 50+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f5f4; --ink:#030712; --muted:#6b7280; --accent:#3b82f6; --accent-2:#8A9785; --card:#ffffff; --line:#e5e7eb;
+  --radius:16px; --maxw:34rem;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:24px 16px 64px}
+.hero{text-align:center; padding:24px 0 8px}
+.hero h1{
+  font-family:'Montserrat',sans-serif;
+  font-weight:800; font-size:clamp(1.6rem,4.5vw,2.2rem);
+  line-height:1.2; margin:12px 0 16px; letter-spacing:-0.01em;
+}
+.hero p{color:var(--muted); font-size:1rem; margin:0 auto 24px; max-width:30rem}
+.progress{height:6px; border-radius:999px; background:var(--line); overflow:hidden; margin:0 auto 24px; max-width:22rem}
+.progress > span{display:block; height:100%; width:65%; background:var(--accent); border-radius:inherit}
+.progress-label{font-size:.85rem; color:var(--muted); margin-bottom:8px}
+.video{
+  position:relative; width:100%; aspect-ratio:16/9; border-radius:var(--radius);
+  background:linear-gradient(135deg,#1f2937,#111827); overflow:hidden;
+  display:flex; align-items:center; justify-content:center; color:#e5e7eb;
+  font-weight:600; letter-spacing:.02em; margin-bottom:24px;
+}
+.video:after{
+  content:""; position:absolute; inset:0; background:
+  radial-gradient(circle at 50% 50%, rgba(59,130,246,.35), transparent 60%);
+}
+.video span{position:relative; z-index:1; padding:12px 18px; border:1px solid rgba(255,255,255,.25); border-radius:999px; background:rgba(0,0,0,.35)}
+.card{
+  background:var(--card); border-radius:var(--radius); padding:20px; margin:0 0 16px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+  border:1px solid var(--line);
+}
+.card h2{font-family:'Montserrat',sans-serif; font-size:1.15rem; margin:0 0 10px; font-weight:700}
+.card p{margin:0 0 10px; color:var(--muted); font-size:.97rem}
+.card ul{margin:8px 0 0; padding-left:20px; color:var(--muted); font-size:.97rem}
+.card ul li{margin:6px 0}
+.bullets{list-style:none; padding:0; margin:0}
+.bullets li{
+  padding:10px 0 10px 32px; position:relative; color:var(--muted);
+  border-bottom:1px dashed var(--line); font-size:.97rem;
+}
+.bullets li:last-child{border-bottom:0}
+.bullets li:before{
+  content:"✓"; position:absolute; left:0; top:8px; width:22px; height:22px;
+  border-radius:50%; background:var(--accent-2); color:#fff; font-size:.8rem;
+  display:flex; align-items:center; justify-content:center; font-weight:700;
+}
+.cta{
+  display:block; width:100%; padding:16px 20px; border:0; border-radius:var(--radius);
+  background:var(--accent); color:#fff; font-weight:700; font-size:1.02rem;
+  font-family:'Montserrat',sans-serif; cursor:pointer; text-decoration:none; text-align:center;
+  box-shadow:0 6px 18px rgba(59,130,246,.25); transition:transform .12s ease, box-shadow .12s ease;
+}
+.cta:hover{transform:translateY(-1px); box-shadow:0 10px 24px rgba(59,130,246,.32)}
+.cta:active{transform:translateY(0)}
+.form{margin-top:8px}
+.form label{display:block; font-size:.85rem; color:var(--muted); margin:14px 0 6px; text-align:left}
+.form input, .form select{
+  width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line);
+  background:#fff; font-size:1rem; color:var(--ink); font-family:inherit;
+}
+.form input:focus, .form select:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent}
+.timer{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  padding:12px; border:1px solid var(--line); border-radius:var(--radius);
+  background:#fff; margin:0 0 16px; font-family:'Montserrat',sans-serif; font-weight:600;
+}
+.timer .dot{width:8px; height:8px; border-radius:50%; background:#ef4444; animation:fadeInOut 1.4s infinite}
+.timer .t{color:var(--ink)}
+@keyframes fadeInOut{0%,100%{opacity:0}50%{opacity:1}}
+.testimonial{display:flex; gap:12px; align-items:flex-start}
+.avatar{
+  flex:0 0 44px; width:44px; height:44px; border-radius:50%;
+  background:linear-gradient(135deg,var(--accent-2),#3f483c);
+  display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;
+}
+.name{font-weight:600; font-size:.9rem; color:var(--ink)}
+.role{font-size:.8rem; color:var(--muted)}
+.quote{font-size:.92rem; color:var(--muted); margin-top:4px}
+.faq dt{font-weight:600; color:var(--ink); margin-top:14px; font-size:.95rem}
+.faq dd{color:var(--muted); margin:4px 0 0; font-size:.92rem}
+.footer{margin-top:32px; text-align:center; color:var(--muted); font-size:.8rem}
+.footer a{color:var(--muted)}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:.78rem;
+  color:var(--muted); border:1px solid var(--line); padding:4px 10px; border-radius:999px;
+  background:#fff; margin-bottom:12px;
+}
+.stack{display:grid; gap:16px}
+.section-title{
+  font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.35rem;
+  text-align:center; margin:24px 0 16px;
+}
+.guarantee{
+  display:flex; gap:14px; align-items:center; padding:18px;
+  border:1px dashed var(--accent); border-radius:var(--radius); background:#eff6ff;
+}
+.guarantee .icon{flex:0 0 44px; height:44px; border-radius:12px; background:#dbeafe; display:flex; align-items:center; justify-content:center; font-size:1.3rem}
+.price{display:flex; align-items:baseline; justify-content:center; gap:8px; margin:8px 0 16px}
+.price .old{color:var(--muted); text-decoration:line-through}
+.price .new{font-family:'Montserrat',sans-serif; font-weight:800; font-size:2rem; color:var(--ink)}
+.price .note{color:var(--muted); font-size:.85rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="hero">
+    <span class="badge">Desafio de 7 dias · 100% online · Para mulheres 50+</span>
+    <div class="progress-label">Mais de <strong>12.000</strong> alunas já participaram</div>
+    <div class="progress"><span></span></div>
+    <h1>Recupere o equilíbrio, a força e a leveza do seu corpo — em casa, sem equipamentos.</h1>
+    <p>Um desafio de 7 dias com aulas curtas, guiadas passo a passo, criadas para o corpo de mulheres a partir dos 50 anos.</p>
+    <div class="video"><span>▶ Assistir: como funciona o desafio</span></div>
+    <a class="cta" href="#inscricao">Quero participar do desafio</a>
+  </section>
+
+  <section class="stack" style="margin-top:32px">
+    <div class="card">
+      <h2>O que você vai sentir em 7 dias</h2>
+      <ul class="bullets">
+        <li>Mais mobilidade para subir escadas, agachar e se abaixar sem dor</li>
+        <li>Fortalecimento do core, das costas e da musculatura que sustenta as articulações</li>
+        <li>Redução da sensação de rigidez ao acordar</li>
+        <li>Mais energia para o dia a dia e sono mais tranquilo</li>
+        <li>Rotina simples, de 15 a 25 minutos por dia, sem impactos</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Como o desafio funciona</h2>
+      <p>Cada dia você recebe uma aula guiada em vídeo, com duração entre 15 e 25 minutos, pronta para fazer em casa. Sem equipamentos, sem impacto e com opções para diferentes níveis de condicionamento.</p>
+      <ul>
+        <li><strong>Dia 1 — Base e respiração.</strong> Alinhamento postural e respiração para ativar o core.</li>
+        <li><strong>Dia 2 — Mobilidade de quadril.</strong> Sequência suave para liberar tensão.</li>
+        <li><strong>Dia 3 — Força de pernas.</strong> Agachamentos assistidos e pontes.</li>
+        <li><strong>Dia 4 — Coluna e costas.</strong> Alongamento ativo e fortalecimento.</li>
+        <li><strong>Dia 5 — Equilíbrio.</strong> Exercícios de estabilidade e coordenação.</li>
+        <li><strong>Dia 6 — Fluxo completo.</strong> Combinação de tudo o que você aprendeu.</li>
+        <li><strong>Dia 7 — Relaxamento.</strong> Descompressão e recuperação.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Quem guia o desafio</h2>
+      <p>Instrutora certificada em Pilates e movimento funcional, com mais de 10 anos de experiência atendendo mulheres na fase 50+. O método foi desenhado para ser seguro, progressivo e respeitoso com as limitações de cada corpo.</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">O que dizem as alunas</h2>
+  <div class="stack">
+    <div class="card testimonial">
+      <div class="avatar">MR</div>
+      <div>
+        <div class="name">Maria R.</div>
+        <div class="role">São Paulo · 57 anos</div>
+        <div class="quote">"Em uma semana consegui me mexer sem aquela dor no joelho. As aulas são curtinhas e dá para acompanhar."</div>
+      </div>
+    </div>
+    <div class="card testimonial">
+      <div class="avatar">CA</div>
+      <div>
+        <div class="name">Cláudia A.</div>
+        <div class="role">Belo Horizonte · 62 anos</div>
+        <div class="quote">"Gostei porque não precisa de aparelho nenhum. Faço na sala, na hora que sobra, e sinto a diferença na postura."</div>
+      </div>
+    </div>
+    <div class="card testimonial">
+      <div class="avatar">JS</div>
+      <div>
+        <div class="name">Joana S.</div>
+        <div class="role">Curitiba · 54 anos</div>
+        <div class="quote">"O dia de equilíbrio me surpreendeu. Já não sinto mais aquela insegurança ao descer a escada."</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Garantia</h2>
+  <div class="guarantee">
+    <div class="icon">🛡️</div>
+    <div>
+      <strong>7 dias de garantia incondicional.</strong>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:.95rem">Se em até 7 dias você sentir que o desafio não é para você, basta enviar uma mensagem e devolvemos 100% do valor. Sem perguntas.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="inscricao">Garanta sua vaga</h2>
+  <div class="timer"><span class="dot"></span><span class="t">Turma fecha em <strong id="countdown">23:59:59</strong></span></div>
+
+  <div class="card">
+    <div class="price">
+      <span class="old">R$ 197</span>
+      <span class="new">R$ 47</span>
+    </div>
+    <p class="note" style="text-align:center;margin-bottom:18px">Pagamento único · Acesso imediato · Aulas por 12 meses</p>
+    <form class="form" onsubmit="event.preventDefault(); window.location.href='https://pay.exemplo.com/movimento-leve';">
+      <label for="nome">Seu nome</label>
+      <input id="nome" type="text" placeholder="Como podemos te chamar?" required>
+      <label for="email">Seu melhor e-mail</label>
+      <input id="email" type="email" placeholder="voce@email.com" required>
+      <label for="whats">WhatsApp (opcional)</label>
+      <input id="whats" type="tel" placeholder="(00) 00000-0000">
+      <label for="nivel">Seu nível hoje</label>
+      <select id="nivel">
+        <option>Sedentária / iniciante</option>
+        <option>Já faço alguma atividade leve</option>
+        <option>Pratico atividade com frequência</option>
+      </select>
+      <button class="cta" type="submit" style="margin-top:20px">Garantir minha vaga por R$ 47</button>
+    </form>
+  </div>
+
+  <h2 class="section-title">Perguntas frequentes</h2>
+  <dl class="faq card">
+    <dt>Preciso de equipamento?</dt>
+    <dd>Não. As aulas usam apenas o peso do corpo e, no máximo, uma cadeira firme.</dd>
+    <dt>Quanto tempo por dia?</dt>
+    <dd>Entre 15 e 25 minutos por dia, durante os 7 dias do desafio.</dd>
+    <dt>É seguro para quem tem dor no joelho ou na coluna?</dt>
+    <dd>O desafio foi desenhado para ser de baixo impacto e progressivo. Se você tiver uma condição médica específica, converse com seu médico antes de iniciar qualquer programa de exercício.</dd>
+    <dt>Por quanto tempo tenho acesso?</dt>
+    <dd>Você recebe acesso às aulas por 12 meses a partir da compra.</dd>
+    <dt>Como funciona a garantia?</dt>
+    <dd>Em até 7 dias após a compra, se não fizer sentido para você, devolvemos 100% do valor.</dd>
+  </dl>
+
+  <p class="footer">
+    Este site não oferece aconselhamento médico. Consulte um profissional de saúde antes de iniciar qualquer programa de exercício.<br>
+    © <span id="ano">2026</span> Movimento Leve 50+ · Todos os direitos reservados.
+  </p>
+
+</main>
+
+<script>
+  (function(){
+    var ano = document.getElementById('ano');
+    if (ano) ano.textContent = new Date().getFullYear();
+    var el = document.getElementById('countdown');
+    if (!el) return;
+    var end = new Date(); end.setHours(23,59,59,999);
+    function tick(){
+      var now = new Date(); var diff = Math.max(0, end - now);
+      var h = String(Math.floor(diff/3600000)).padStart(2,'0');
+      var m = String(Math.floor(diff/60000)%60).padStart(2,'0');
+      var s = String(Math.floor(diff/1000)%60).padStart(2,'0');
+      el.textContent = h+':'+m+':'+s;
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
